@@ -2,9 +2,11 @@
 
 A simulated Payments API repository structured with Conventional Commits, Semantic Versioning tags, and Architecture Decision Records (ADRs) to practice tracking and measuring **DORA (DevOps Research and Assessment) metrics**.
 
+
 ---
 
 ## Architectural Flow Diagram
+
 
 ```mermaid
 flowchart LR
@@ -14,6 +16,7 @@ flowchart LR
     D -->|Document Decision| E[ADR 0001<br/>Trunk-Based Development]
     E -->|git push -u origin main| F[(GitHub Remote<br/>Berenice2425/DORA-METRICS)]
 ```
+
 
 ---
 
