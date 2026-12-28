@@ -41,7 +41,8 @@ git init -q -b main
 printf "# Payment API\n" > README.md && git add . && git commit -qm "chore: initial commit"
 ```
 **Diag 1: Workspace Initialization & Initial Commit**
-![Diag 1: Workspace Initialization](docs/images/diag-1.png)
+![Diag 1: Workspace Initialization](<img width="394" height="107" alt="image" src="https://github.com/user-attachments/assets/1378eb33-8533-4a85-8730-d72e4c3758a7" />
+)
 
 ---
 
