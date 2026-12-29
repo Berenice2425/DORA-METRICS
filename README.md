@@ -22,7 +22,7 @@ A simulated Payments API repository structured with Conventional Commits, Semant
 
 ---
 
-## Commands Executed & Execution Screenshots
+## Implementation Walkthrough
 
 ### 1. Workspace & Repository Setup
 ```bash
