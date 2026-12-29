@@ -2,9 +2,11 @@
 
 A simulated Payments API repository structured with Conventional Commits, Semantic Versioning tags, and Architecture Decision Records (ADRs) to practice tracking and measuring **DORA (DevOps Research and Assessment) metrics**.
 
+
 ---
 
 ## Architectural Flow Diagram
+
 
 ```mermaid
 flowchart LR
@@ -14,6 +16,7 @@ flowchart LR
     D -->|Document Decision| E[ADR 0001<br/>Trunk-Based Development]
     E -->|git push -u origin main| F[(GitHub Remote<br/>Berenice2425/DORA-METRICS)]
 ```
+
 
 ---
 
@@ -38,7 +41,8 @@ git init -q -b main
 printf "# Payment API\n" > README.md && git add . && git commit -qm "chore: initial commit"
 ```
 **Diag 1: Workspace Initialization & Initial Commit**
-![Diag 1: Workspace Initialization](docs/images/diag-1.png)
+![Diag 1: Workspace Initialization](<img width="394" height="107" alt="image" src="https://github.com/user-attachments/assets/1378eb33-8533-4a85-8730-d72e4c3758a7" />
+)
 
 ---
 
