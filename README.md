@@ -6,15 +6,21 @@ A simulated Payments API repository structured with Conventional Commits, Semant
 
 ## Architectural Flow Diagram
 
-```mermaid
-
-
+```
 flowchart LR
-    A[Local Workspace<br/>~/labs/dora-metrics] -->|git commit<br/>Conventional Commits| B(Local Git Repository<br/>main branch)
-    B -->|git tag -a<br/>v1.0.0 - v1.2.0| C{Release & Incident<br/>Milestones}
-    C -->|Shell Metrics| D[DORA Analytics<br/>Lead Time & CFR: 25%]
-    D -->|Document Decision| E[ADR 0001<br/>Trunk-Based Development]
-    E -->|git push -u origin main| F[(GitHub Remote<br/>Berenice2425/DORA-METRICS)]
+    subgraph Row1 [1. Local Development & Tagging]
+        direction LR
+        A[Local Workspace<br/>~/labs/dora-metrics] -->|git commit| B(Local Git Repo<br/>main branch)
+        B -->|git tag -a| C{Release & Incident<br/>Milestones}
+    end
+
+    subgraph Row2 [2. Metrics, ADR & Remote Sync]
+        direction LR
+        D[DORA Analytics<br/>CFR: 25%] -->|Document| E[ADR 0001<br/>Trunk-Based Dev]
+        E -->|git push| F[(GitHub Remote<br/>DORA-METRICS)]
+    end
+
+    C -->|Shell Metrics| D
     
 ```
 
