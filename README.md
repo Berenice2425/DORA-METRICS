@@ -10,7 +10,7 @@ A simulated Payments API repository structured with Conventional Commits, Semant
 
 ---
 
-## Jobs Done
+## Key Deliverables & Milestones
 
 * **Repository Initialization:** Created the local project workspace (`~/labs/dora-metrics`), initialized a Git repository on the `main` branch, and created the initial `README.md`.
 * **Simulated Feature Releases:** Delivered three iterative feature milestones (`card payments`, `refund`, and `webhooks`) using `VERSION` file updates and Conventional Commits (`feat:`).
