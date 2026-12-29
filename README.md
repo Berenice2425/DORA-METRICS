@@ -6,7 +6,7 @@ A simulated Payments API repository structured with Conventional Commits, Semant
 
 ## Architectural Flow Diagram
 
-```mermaid
+```
 flowchart LR
     subgraph Row1 [1. Local Development & Tagging]
         direction LR
@@ -23,11 +23,7 @@ flowchart LR
     C -->|Shell Metrics| D
 ```
 
-    
 ```
-
----
-
 ## Jobs Done
 
 * **Repository Initialization:** Created the local project workspace (`~/labs/dora-metrics`), initialized a Git repository on the `main` branch, and created the initial `README.md`.
