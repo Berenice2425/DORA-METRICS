@@ -6,7 +6,7 @@ A simulated Payments API repository structured with Conventional Commits, Semant
 
 ## Architectural Flow Diagram
 
-```
+```mermaid
 flowchart LR
     subgraph Row1 [1. Local Development & Tagging]
         direction LR
@@ -21,6 +21,8 @@ flowchart LR
     end
 
     C -->|Shell Metrics| D
+```
+
     
 ```
 
