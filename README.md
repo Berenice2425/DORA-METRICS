@@ -6,33 +6,7 @@ A simulated Payments API repository structured with Conventional Commits, Semant
 
 ## Architectural Flow Diagram
 
-```
-flowchart LR
-    subgraph Row1 [1. Local Development & Tagging]
-        direction LR
-        A[Local Workspace<br/>~/labs/dora-metrics] -->|git commit| B(Local Git Repo<br/>main branch)
-        B -->|git tag -a| C{Release & Incident<br/>Milestones}
-    end
-
-    subgraph Row2 [2. Metrics, ADR & Remote Sync]
-        direction LR
-        D[DORA Analytics<br/>CFR: 25%] -->|Document| E[ADR 0001<br/>Trunk-Based Dev]
-        E -->|git push| F[(GitHub Remote<br/>DORA-METRICS)]
-    end
-
-    C -->|Shell Metrics| D
-```
-
-```
-## Jobs Done
-
-* **Repository Initialization:** Created the local project workspace (`~/labs/dora-metrics`), initialized a Git repository on the `main` branch, and created the initial `README.md`.
-* **Simulated Feature Releases:** Delivered three iterative feature milestones (`card payments`, `refund`, and `webhooks`) using `VERSION` file updates and Conventional Commits (`feat:`).
-* **Production Tagging:** Created annotated Semantic Versioning release tags (`v1.0.0`, `v1.1.0`, `v1.2.0`) to mark production deployments.
-* **Incident & Hotfix Simulation:** Simulated a production bug (`incident INC-12`), applied a hotfix (`fix: refund rounding`), and deployed patch tag `v1.1.1`.
-* **DORA Metrics Calculation:** Computed deployment frequency (`4` deploys), lead time in minutes, and change failure rate (`25%`) directly from Git history and tags.
-* **Architecture Decision Record (ADR):** Documented `ADR 0001` adopting trunk-based development to reduce lead time and change failure rate.
-* **Remote Repository Sync:** Connected the local repository to GitHub (`Berenice2425/DORA-METRICS.git`) and pushed the commit history to `origin/main`.
+![Architectural Flow Diagram](docs/images/architecture-flow.png)
 
 ---
 
