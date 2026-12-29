@@ -2,11 +2,9 @@
 
 A simulated Payments API repository structured with Conventional Commits, Semantic Versioning tags, and Architecture Decision Records (ADRs) to practice tracking and measuring **DORA (DevOps Research and Assessment) metrics**.
 
-
 ---
 
 ## Architectural Flow Diagram
-
 
 ```mermaid
 flowchart LR
@@ -16,7 +14,6 @@ flowchart LR
     D -->|Document Decision| E[ADR 0001<br/>Trunk-Based Development]
     E -->|git push -u origin main| F[(GitHub Remote<br/>Berenice2425/DORA-METRICS)]
 ```
-
 
 ---
 
@@ -41,8 +38,7 @@ git init -q -b main
 printf "# Payment API\n" > README.md && git add . && git commit -qm "chore: initial commit"
 ```
 **Diag 1: Workspace Initialization & Initial Commit**
-![Diag 1: Workspace Initialization](<img width="394" height="107" alt="image" src="https://github.com/user-attachments/assets/1378eb33-8533-4a85-8730-d72e4c3758a7" />
-)
+![Diag 1: Workspace Initialization](docs/images/diag-1.png)
 
 ---
 
@@ -64,32 +60,23 @@ git tag -a v1.1.1 -m "hotfix deploy"
 printf "v1.2\n" > VERSION && git add . && git commit -m "feat: webhooks"
 git tag -a v1.2.0 -m "deploy to production"
 ```
-**Diag 2: Release v1.0.0 & v1.1.0 Setup**
+**Diag 2: Release v1.0.0 (`card payments`) & v1.1.0 (`refund`)**
 ![Diag 2: Release v1.0.0 and v1.1.0](docs/images/diag-2.png)
 
-**Diag 3: Hotfix v1.1.1 & Feature Release v1.2.0**
+**Diag 3: Hotfix v1.1.1 (`INC-12`), Release v1.2.0 (`webhooks`), & Tag Verification**
 ![Diag 3: Hotfix v1.1.1 and Release v1.2.0](docs/images/diag-3.png)
 
 ---
 
-### 3. DORA Metrics Calculation
+### 3. DORA Metrics & Architecture Decision Record (ADR)
 ```bash
-# View all release tags and annotations
-git tag -n
-
 # Calculate total deployments and failed deployments (incidents)
 echo "deploys=\((git tag \vert{} wc -l) failed=\)(git log --oneline | grep -c incident)"
 
 # Calculate Change Failure Rate (CFR)
 echo "change_failure_rate=\$(( 100 * \((git log --oneline \vert{} grep -c incident) /\)(git tag | wc -l) ))%"
-```
-**Diag 4: Annotated Release Tags Verification**
-![Diag 4: Release Tags Verification](docs/images/diag-4.png)
 
----
-
-### 4. Architecture Decision Record (ADR)
-```bash
+# Create ADR 0001
 mkdir -p docs/adr && cat > docs/adr/0001-trunk-based-development.md << 'INNER_EOF'
 # 1. Adopt trunk-based development
 
@@ -105,18 +92,17 @@ Merge small changes to main at least daily behind feature flags; every merge run
 + Smaller batches, faster feedback, lower risk per deploy.
 - Needs good test coverage and feature-flag hygiene.
 INNER_EOF
-
-git add docs && git commit -qm "docs: ADR 0001 trunk-based development"
 ```
-**Diag 5: DORA Metrics Output & ADR 0001 Creation**
-![Diag 5: DORA Metrics and ADR 0001](docs/images/diag-5.png)
+**Diag 4: DORA Metrics Output & ADR 0001 Creation**
+![Diag 4: DORA Metrics and ADR 0001](docs/images/diag-4.png)
 
 ---
 
-### 5. Push to GitHub
+### 4. Commit ADR & Push to GitHub
 ```bash
+git add docs && git commit -qm "docs: ADR 0001 trunk-based development"
 git remote add origin https://github.com
 git push -u origin main
 ```
-**Diag 6: Committing ADR 0001 & Pushing to GitHub**
-![Diag 6: Pushing to GitHub](docs/images/diag-6.png)
+**Diag 5: Committing ADR 0001 & Pushing to GitHub**
+![Diag 5: Pushing to GitHub](docs/images/diag-5.png)
